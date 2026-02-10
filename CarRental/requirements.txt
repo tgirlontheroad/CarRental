@@ -1,0 +1,4 @@
+Django
+Django REST framework
+django-cors-headers
+python-decouple
