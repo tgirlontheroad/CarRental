@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking History - Yenz Car Rentals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        window.addEventListener('load', function() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            if (user.role !== 'customer') {
+                window.location.href = 'admin.html';
+                return;
+            }
+            displayBookingHistory();
+        });
+    </script>
+    <style>
+        body {
+            background: #f4f7f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .booking-history-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .history-header {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .history-header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .header-actions button, .header-actions a {
+            background: white;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .header-actions button:hover, .header-actions a:hover {
+            background: #f0f0f0;
+        }
+
+        .history-content {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .booking-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            background: #f8f8f8;
+            border-left: 4px solid #000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .booking-info h4 {
+            margin: 0 0 8px 0;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .booking-info p {
+            margin: 3px 0;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        .booking-status {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-history-container">
+        <div class="history-header">
+            <div>
+                <h1><i class="fas fa-history"></i> Booking History</h1>
+                <p>Your rental bookings and reservations</p>
+            </div>
+            <div class="header-actions">
+                <a href="browse.html"><i class="fas fa-plus"></i> New Booking</a>
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <button onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+
+        <div class="history-content">
+            <div class="history-list" id="bookingList"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

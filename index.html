@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yenz Car Rentals & Maintenance</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Yenz Car Rentals Logo" class="logo-img">
+            <span>Yenz Car Rentals & Maintenance</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="browse.html">Browse Cars</a></li>
+            <li><a href="booking.html">Booking</a></li>
+        </ul>
+        <div class="navbar-auth"></div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Premium Car Rental & Maintenance Services</h1>
+            <p>Discover our fleet of well-maintained vehicles. Book instantly and track maintenance schedules with ease.</p>
+            <div class="hero-btns">
+                <a href="browse.html" class="btn-primary">Browse Our Fleet</a>
+                <a href="#" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="feature-card">
+            <i class="fas fa-calendar-check"></i>
+            <h3>Easy Booking</h3>
+            <p>Book your car in just a few clicks</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Fully Insured</h3>
+            <p>All vehicles come with comprehensive insurance</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-headset"></i>
+            <h3>24/7 Support</h3>
+            <p>Round-the-clock customer assistance</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-tools"></i>
+            <h3>Well Maintained</h3>
+            <p>Regular servicing and quality checks</p>
+        </div>
+    </section>
+
+    <section class="vehicle-section">
+        <h2>Available Vehicles</h2>
+        <p>Choose from our diverse fleet of rental cars</p>
+        
+        <div class="vehicle-grid">
+            <div class="car-card">
+                <div class="car-img">
+                    <img src="assets/innova.jpg" alt="Toyota Innova">
+                </div>
+                <div class="car-info">
+                    <h3>Toyota Innova</h3>
+                    <p class="tag">MPV</p>
+                    <p class="specs">7 seats • Automatic • Diesel</p>
+                    <p class="price">₱2,400<span>/day</span></p>
+                    <button class="book-btn" onclick="handleBookNow(this)">Book Now</button>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-img">
+                    <img src="assets/mirage.jpg" alt="Mitsubishi Mirage G4">
+                </div>
+                <div class="car-info">
+                    <h3>Mitsubishi Mirage G4</h3>
+                    <p class="tag">Sedan</p>
+                    <p class="specs">5 seats • Automatic • Petrol</p>
+                    <p class="price">₱1,500<span>/day</span></p>
+                    <button class="book-btn" onclick="handleBookNow(this)">Book Now</button>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-img">
+                    <img src="assets/xpander.jpg" alt="Mitsubishi Xpander">
+                </div>
+                <div class="car-info">
+                    <h3>Mitsubishi Xpander</h3>
+                    <p class="tag">MPV</p>
+                    <p class="specs">7 seats • Automatic • Petrol</p>
+                    <p class="price">₱2,500<span>/day</span></p>
+                    <button class="book-btn" onclick="handleBookNow(this)">Book Now</button>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-img">
+                    <img src="assets/vios.jpg" alt="Toyota Vios">
+                </div>
+                <div class="car-info">
+                    <h3>Toyota Vios</h3>
+                    <p class="tag">Sedan</p>
+                    <p class="specs">5 seats • Automatic • Petrol</p>
+                    <p class="price">₱1,500<span>/day</span></p>
+                    <button class="book-btn" onclick="handleBookNow(this)">Book Now</button>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-img">
+                    <img src="assets/fortuner.jpg" alt="Toyota Fortuner">
+                </div>
+                <div class="car-info">
+                    <h3>Toyota Fortuner</h3>
+                    <p class="tag">SUV</p>
+                    <p class="specs">7 seats • Automatic • Diesel</p>
+                    <p class="price">₱3,500<span>/day</span></p>
+                    <button class="book-btn" onclick="handleBookNow(this)">Book Now</button>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-img">
+                    <img src="assets/urvan.jpg" alt="Nissan Urvan">
+                </div>
+                <div class="car-info">
+                    <h3>Nissan Urvan</h3>
+                    <p class="tag">Van</p>
+                    <p class="specs">15 seats • Manual • Diesel</p>
+                    <p class="price">₱5,000<span>/day</span></p>
+                    <button class="book-btn" onclick="handleBookNow(this)">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

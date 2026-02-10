@@ -1,0 +1,827 @@
+/* Basic Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Space Mono', sans-serif; }
+
+/* Navbar Styling */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 50px; background: #fff; border-bottom: 1px solid #eee;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+.logo-img {
+    height: 80px;
+    width: auto;
+    object-fit: contain;
+}
+.nav-links { list-style: none; display: flex; gap: 25px; }
+.nav-links a { text-decoration: none; color: #333; font-weight: 500; }
+.nav-links a.active { color: black; }
+
+.navbar-auth { display: flex; gap: 10px; align-items: center; }
+.navbar-auth a, .navbar-auth button { white-space: nowrap; }
+@media (max-width: 768px) {
+    .navbar { flex-wrap: wrap; padding: 15px 20px; }
+    .navbar-auth { width: 100%; margin-top: 15px; justify-content: flex-end; }
+}
+
+/* Hero Styling */
+.hero {
+    height: 60vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../assets/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.hero h1 { font-size: 3.5rem; margin-bottom: 20px; color: #fff; }
+.hero p { font-size: 1.4rem; color: #ddd; margin-bottom: 30px; }
+.btn-primary { background: black; color: white; padding: 12px 25px; border-radius: 5px; text-decoration: none; margin-right: 10px; }
+.btn-secondary { background: #fff; color: #333; padding: 12px 25px; border: 1px solid #ccc; border-radius: 5px; text-decoration: none; }
+
+/* Feature Cards */
+.features { display: flex; justify-content: space-around; padding: 50px; background: white; }
+.feature-card { text-align: center; width: 20%; }
+.feature-card i { font-size: 2rem; color: black; margin-bottom: 15px; }
+
+/* Vehicle Grid */
+.vehicle-section { padding: 50px; background: #fdfdfd; text-align: center; }
+.vehicle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+.car-card { border: 1px solid #eee; border-radius: 10px; overflow: hidden; background: white; }
+.car-img { height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.car-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.car-info { padding: 20px; text-align: left; }
+.tag { font-size: 0.8rem; background: #e7f1ff; color: black; padding: 2px 8px; border-radius: 5px; }
+.price { font-size: 1.2rem; font-weight: bold; margin: 10px 0; }
+.specs { font-size: 0.9rem; color: #777; margin-bottom: 20px; }
+.book-btn { width: 100%; padding: 10px; background: black; color: white; border: none; border-radius: 5px; cursor: pointer; }
+
+/* Dashboard Specific Layout */
+.dashboard-container { padding: 30px 50px; background: #f4f7f6; min-height: 100vh; }
+.dash-header { margin-bottom: 30px; }
+
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 20px; 
+    margin-bottom: 30px; 
+}
+
+.stat-card { 
+    background: white; 
+    padding: 20px; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+}
+
+.stat-card p { color: #888; font-size: 0.9rem; }
+
+.dash-content { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px; 
+}
+
+.chart-section, .table-section { 
+    background: white; 
+    padding: 20px; 
+    border-radius: 8px; 
+}
+
+/* Table Styling */
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th { text-align: left; padding: 12px; border-bottom: 2px solid #eee; color: #666; }
+td { padding: 12px; border-bottom: 1px solid #eee; }
+
+.status { padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; }
+.status.pending { background: #fff3cd; color: #856404; }
+.status.active { background: #d4edda; color: #155724; }
+
+
+/* Login Page Styles */
+.login-page {
+    background: linear-gradient(135deg, #151718 100%, #151718 100%,#151718 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    background: white;
+    padding: 56px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    width: 100%;
+    max-width: 560px;
+    text-align: center;
+}
+
+.login-header h2 {
+    color: black;
+    margin-bottom: 6px;
+    text-align: center;
+    font-size: 1.6rem;
+}
+
+.login-header p {
+    color: #666;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.login-logo {
+    height: 140px;
+    width: auto;
+    object-fit: contain;
+    margin: 0 auto 8px;
+    display: block;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: black;
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-btn:hover {
+    background: black;
+}
+
+/* Larger, more visible login panel on larger screens */
+.login-box .login-btn { padding: 14px; font-size: 1.05rem; }
+
+@media (max-width: 900px) {
+    .login-box { max-width: 480px; padding: 40px; }
+    .login-logo { height: 120px; }
+}
+
+@media (max-width: 560px) {
+    .login-box { max-width: 100%; padding: 22px; border-radius: 8px; margin: 20px; }
+    .login-logo { height: 80px; }
+    .login-header h2 { font-size: 1.25rem; }
+    .login-btn { padding: 12px; font-size: 1rem; }
+}
+
+.signup-text {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.signup-text a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Browse Page Layout */
+.browse-container {
+    display: flex;
+    padding: 30px 50px;
+    gap: 30px;
+    background: #fdfdfd;
+}
+
+.sidebar {
+    width: 250px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar h3 { margin-bottom: 20px; font-size: 1.2rem; }
+
+.filter-group { margin-bottom: 25px; }
+.filter-group label { display: block; margin-bottom: 10px; font-weight: 500; font-size: 0.9rem; }
+.filter-group select { width: 100%; padding: 8px; border-radius: 5px; border: 1px solid #ddd; }
+.filter-group input[type="range"] { width: 100%; }
+
+.range-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: #777; margin-top: 5px; }
+
+.filter-btn {
+    width: 100%;
+    padding: 10px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.main-content { flex: 1; }
+.header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.booking-count { background: #e7f1ff; color: black; padding: 5px 15px; border-radius: 20px; font-weight: 500; transition: all 0.3s ease; }
+.booking-count:hover { background: #cce5ff; transform: scale(1.05); cursor: pointer; }
+/* ...existing code... */
+
+/* ============ BOOKING PAGE STYLES ============ */
+.booking-page {
+    background: linear-gradient(135deg, #f4f7f6 0%, #e8f0ef 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.booking-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.booking-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 50px;
+    animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.booking-header {
+    margin-bottom: 40px;
+    text-align: left;
+    border-bottom: 3px solid #000;
+    padding-bottom: 20px;
+}
+
+.booking-header h1 {
+    font-size: 2.2rem;
+    color: #000;
+    margin: 0 0 8px 0;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.booking-header h1 i {
+    font-size: 2rem;
+    color: #000;
+}
+
+.booking-header p {
+    color: #666;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Form Styles */
+#bookingForm {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 12px 16px;
+    border: 2px solid rgb(30, 31, 30);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #333;
+    background: #f9f9f9;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #000;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.08);
+}
+
+.form-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #000;
+}
+
+.form-group:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.form-group:has(input[type="checkbox"]) label {
+    margin: 0;
+    font-weight: 500;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Vehicle Select Enhancement */
+.form-group select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px;
+    padding-right: 40px;
+}
+
+/* Textarea Styles */
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Date Input Styles */
+.form-group input[type="date"] {
+    cursor: pointer;
+}
+
+.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    border-radius: 4px;
+    margin-right: 4px;
+    opacity: 0.6;
+    filter: invert(0.8);
+}
+
+/* Button Styles */
+.booking-btn {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.booking-btn:hover {
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.booking-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.booking-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Form Validation Styles */
+.form-group input:invalid:not(:placeholder-shown),
+.form-group select:invalid {
+    border-color: rgb(30, 31, 30);
+}
+
+.form-group input:valid:not(:placeholder-shown),
+.form-group select:valid {
+    border-color: rgb(30, 31, 30);
+}
+
+/* Success Message */
+.success-message {
+    background: #d4edda;
+    border: 2px solid #28a745;
+    color: #155724;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.success-message i {
+    font-size: 1.5rem;
+}
+
+/* Error Message */
+.error-message {
+    background: #f8d7da;
+    border: 2px solid #dc3545;
+    color: #721c24;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.error-message i {
+    font-size: 1.5rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Booking Summary Card (Optional - for after form) */
+.booking-summary {
+    background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%);
+    border-left: 4px solid #000;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+.booking-summary h3 {
+    color: #000;
+    margin: 0 0 16px 0;
+    font-size: 1.1rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+    color: #333;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-row strong {
+    color: #000;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-top: 2px solid #000;
+    margin-top: 16px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #000;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .booking-card {
+        padding: 30px 20px;
+    }
+
+    .booking-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .booking-btn {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+
+    .booking-container {
+        padding: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .booking-page {
+        padding: 20px 10px;
+    }
+
+    .booking-card {
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .booking-header {
+        margin-bottom: 30px;
+    }
+
+    .booking-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .form-group label {
+        font-size: 0.9rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px; /* Prevents zoom on mobile */
+    }
+
+    .booking-btn {
+        font-size: 0.95rem;
+        padding: 12px 20px;
+    }
+}
+
+/* Ensure the body and container allow scrolling */
+.booking-page {
+    background-color: #f8f9fa; 
+    min-height: 100vh;
+    display: block; /* Allows natural page flow */
+    overflow-y: auto; /* Ensures scrollbars appear if needed */
+}
+
+.booking-container {
+    padding: 60px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Prevents centering from cutting off top/bottom */
+}
+
+.booking-card {
+    background: #ffffff;
+    padding: 60px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    width: 100%;
+    max-width: 1100px;
+    height: auto; /* Important: Allows card to grow with the new button */
+    margin-bottom: 60px; /* Space at the bottom of the page */
+}
+
+.input-row { display: flex; gap: 20px; }
+.input-row input, .form-section select {
+    flex: 1;
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    color: black;
+    background: white;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+.input-row input:focus, .form-section select:focus {
+    outline: none;
+    border-color: #333;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+.input-row input::placeholder {
+    color: #999;
+}
+
+/* Style for the Additional Notes textarea [cite: 98] */
+textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: inherit;
+    resize: vertical;
+    font-size: 1.1rem;
+    color: black;
+    background: white;
+    transition: all 0.3s ease;
+    line-height: 1.5;
+}
+textarea:focus {
+    outline: none;
+    border-color: #333;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    transform: translateY(-2px);
+}
+textarea::placeholder {
+    color: #999;
+}
+
+/* Booking form improvements */
+.form-section h3 { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; margin-bottom: 12px; }
+.input-row { display: flex; gap: 20px; margin-bottom: 18px; }
+.input-group { flex: 1; display: flex; flex-direction: column; }
+.input-group label { font-size: 0.9rem; margin-bottom: 6px; color: #333; font-weight: 600; }
+.input-group input, .input-group select, .input-group textarea { padding: 12px 14px; border: 1px solid #e0e0e0; border-radius: 8px; font-size: 1rem; }
+.input-group select { background: white; appearance: none; }
+.date-input input { padding: 10px 12px; }
+.button-container { text-align: right; margin-top: 6px; }
+
+/* Small utility for screen-reader-only labels */
+.sr-only { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+
+@media (max-width: 900px) {
+    .input-row { flex-direction: column; }
+    .button-container { text-align: center; }
+    .booking-card { padding: 30px; max-width: 700px; }
+}
+
+@media (max-width: 560px) {
+    .booking-card { padding: 20px; width: 100%; }
+    .input-group input, .input-group select, .input-group textarea { font-size: 0.95rem; }
+}
+
+/* Style for the Complete Booking button [cite: 99] */
+.complete-btn {
+    width: 100%;
+    padding: 16px 24px;
+    background-color: black;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.complete-btn:hover {
+    background-color: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+.complete-btn:active {
+    transform: translateY(0);
+}
+
+/* Maintenance Record Cards */
+.maintenance-records { margin-top: 40px; }
+
+.records-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.record-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #ddd;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.record-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.status-tag {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.status-tag.good { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.status-tag.warning { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+
+.mileage { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px; }
+
+.service-details { background: #f9f9f9; padding: 10px; border-radius: 6px; }
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+}
+
+.update-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 8px;
+    background: #f0f2f5;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.update-btn:hover { background: #e2e6ea; }
+
+/* Responsive adjustments for vehicle cards and layout */
+@media (min-width: 1400px) {
+    .vehicle-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 1200px) {
+    .vehicle-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+    .browse-container { flex-direction: column; padding: 20px; }
+    .sidebar { width: 100%; position: static; top: auto; margin-bottom: 20px; }
+    .vehicle-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .car-img { height: 180px; }
+    .logo-img { height: 60px; }
+}
+
+@media (max-width: 560px) {
+    .vehicle-grid { grid-template-columns: 1fr; gap: 14px; }
+    .car-img { height: 160px; }
+    .car-info { padding: 14px; }
+    .nav-links { gap: 12px; }
+    .navbar { padding: 12px 18px; }
+}
+
+/* Use aspect-ratio where supported to keep consistent image proportions */
+.car-img img { aspect-ratio: 16/9; max-height: 320px; }
+
+/* Ensure images inside cards do not stretch and remain centered */
+.car-img img { object-fit: cover; width: 100%; height: 100%; }

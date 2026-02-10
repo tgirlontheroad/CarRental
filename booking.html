@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Booking - Yenz Car Rentals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Prevent autofill overlay */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus {
+            -webkit-box-shadow: 0 0 0 30px white inset !important;
+            box-shadow: 0 0 0 30px white inset !important;
+            -webkit-text-fill-color: #333 !important;
+        }
+
+        input:-webkit-autofill {
+            -webkit-transition-delay: 99999s;
+            transition-delay: 99999s;
+        }
+    </style>
+    <script>
+        // Check if user is authenticated and is a customer
+        window.addEventListener('load', function() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (!user || user.role !== 'customer') {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</head>
+<body class="booking-page">
+    <nav class="navbar">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Yenz Car Rentals Logo" class="logo-img">
+            <span>Yenz Car Rentals & Maintenance</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse Cars</a></li>
+            <li><a href="booking.html" class="active">Booking</a></li>
+        </ul>
+        <div class="navbar-auth"></div>
+    </nav>
+
+    <div class="booking-container">
+        <div class="booking-card">
+            <div class="booking-header">
+                <h1><i class="fas fa-calendar-check"></i> Complete Your Booking</h1>
+                <p>Fill in the details to book your rental vehicle</p>
+            </div>
+
+            <form id="bookingForm" autocomplete="off" onsubmit="handleBookingSubmit(this); return false;">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" autocomplete="off" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" autocomplete="off" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vehicle">Select Vehicle *</label>
+                        <select id="vehicle" name="vehicle" autocomplete="off" required>
+                            <option value="">-- Choose a vehicle --</option>
+                            <option value="innova">Toyota Innova (₱2,400/day)</option>
+                            <option value="mirage">Mitsubishi Mirage G4 (₱1,500/day)</option>
+                            <option value="xpander">Mitsubishi Xpander (₱2,500/day)</option>
+                            <option value="vios">Toyota Vios (₱1,500/day)</option>
+                            <option value="fortuner">Toyota Fortuner (₱3,500/day)</option>
+                            <option value="urvan">Nissan Urvan (₱5,000/day)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pickup">Pickup Date *</label>
+                        <input type="date" id="pickup" name="pickup" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="return">Return Date *</label>
+                        <input type="date" id="return" name="return" autocomplete="off" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalNotes">Additional Notes</label>
+                    <textarea id="additionalNotes" name="additionalNotes" placeholder="Any special requirements?" autocomplete="off" rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <input type="checkbox" id="termsCheckbox" name="termsCheckbox" autocomplete="off" required>
+                    <label for="termsCheckbox">I agree to the rental terms and conditions</label>
+                </div>
+
+                <button type="submit" class="booking-btn">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

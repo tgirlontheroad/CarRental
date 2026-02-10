@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance Dashboard - Yenz Car Rentals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Check role on page load - only admin and staff allowed
+        window.addEventListener('load', function() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            if (user.role !== 'admin' && user.role !== 'staff') {
+                alert('Access Denied: Admin/Staff only');
+                window.location.href = 'customer.html';
+                return;
+            }
+        });
+    </script>
+</head>
+<body class="dashboard-body">
+    <nav class="navbar">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Yenz Car Rentals Logo" class="logo-img">
+            <span>Yenz Car Rentals & Maintenance</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse Cars</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="maintenance.html" class="active">Maintenance</a></li>
+        </ul>
+        <div class="navbar-auth"></div>
+    </nav>
+
+    <div class="dashboard-container">
+        <header class="dash-header">
+            <h1>Maintenance Dashboard</h1>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p>Total Bookings</p>
+                <h2>6</h2>
+            </div>
+            <div class="stat-card">
+                <p>Active Rentals</p>
+                <h2>4</h2>
+            </div>
+            <div class="stat-card">
+                <p>Total Revenue</p>
+                <h2>₱35,300</h2>
+            </div>
+            <div class="stat-card">
+                <p>Avg. Daily Rate</p>
+                <h2>₱5,883</h2>
+            </div>
+        </div>
+
+        <div class="dash-content">
+            <div class="chart-section">
+                <h3>Monthly Booking Trend</h3>
+                <canvas id="bookingChart"></canvas>
+            </div>
+
+            <div class="table-section">
+                <h3>Recent Bookings</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Vehicle</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Carlos P.</td>
+                            <td>Toyota Vios</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>₱1,500</td>
+                        </tr>
+                        <tr>
+                            <td>Anna L.</td>
+                            <td>Toyota Innova</td>
+                            <td><span class="status active">Active</span></td>
+                            <td>₱7,200</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+<section class="maintenance-records">
+    <h3><i class="fas fa-tools"></i> Fleet Maintenance Records</h3>
+    <div class="records-grid">
+        <div class="record-card">
+            <div class="record-header">
+                <h4>Toyota Innova</h4>
+                <span class="status-tag good">Good Condition</span>
+            </div>
+            <p class="mileage">Mileage: 42,120 km</p>
+            <div class="service-details">
+                <div class="detail-row"><span>Last Service:</span> <strong>2024-11-10</strong></div>
+                <div class="detail-row"><span>Next Service:</span> <strong>2025-02-10</strong></div>
+                <div class="detail-row"><span>Service Cost:</span> <strong>₱2,500</strong></div>
+            </div>
+            <button class="update-btn">Update Status</button>
+        </div>
+
+        <div class="record-card">
+            <div class="record-header">
+                <h4>Mitsubishi Xpander</h4>
+                <span class="status-tag warning">Maintenance Due</span>
+            </div>
+            <p class="mileage">Mileage: 12,350 km</p>
+            <div class="service-details">
+                <div class="detail-row"><span>Last Service:</span> <strong>2024-05-15</strong></div>
+                <div class="detail-row"><span>Next Service:</span> <strong>2024-11-15</strong></div>
+                <div class="detail-row"><span>Service Cost:</span> <strong>₱1,800</strong></div>
+            </div>
+            <button class="update-btn">Update Status</button>
+        </div>
+    </div>
+</section>
+    <script>
+        // Simple Chart implementation
+        const ctx = document.getElementById('bookingChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Bookings',
+                    data: [12, 19, 3, 5, 2, 3],
+                    borderColor: '#007bff',
+                    tension: 0.1
+                }]
+            }
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>

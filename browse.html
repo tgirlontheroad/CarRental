@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Booking - Yenz Car Rentals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        // Check if user is authenticated and is a customer
+        window.addEventListener('load', function() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            if (!user || user.role !== 'customer') {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</head>
+<body class="booking-page">
+    <nav class="navbar">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Yenz Car Rentals Logo" class="logo-img">
+            <span>Yenz Car Rentals & Maintenance</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="browse.html">Browse Cars</a></li>
+            <li><a href="booking.html" class="active">Booking</a></li>
+        </ul>
+        <div class="navbar-auth"></div>
+    </nav>
+
+    <div class="browse-container">
+        <aside class="sidebar">
+            <h3>Filters</h3>
+            <div class="filter-group">
+                <label>Car Type</label>
+                <select>
+                    <option>All Types</option>
+                    <option>MPV</option>
+                    <option>Sedan</option>
+                    <option>SUV</option>
+                    <option>Van</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Price Range (per day)</label>
+                <input type="range" id="priceRange" min="0" max="5000" step="500" value="5000">
+                <div class="range-labels">
+                    <span>₱0</span>
+                    <span id="priceValue">₱5,000</span>
+                </div>
+            </div>
+            <button class="filter-btn">Apply Filters</button>
+        </aside>
+
+        <main class="main-content">
+            <div class="header-row">
+                <h2>Available Vehicles</h2>
+                <span class="booking-count" onclick="viewMyBookings()" style="cursor: pointer;">My Bookings (0)</span>
+            </div>
+            
+            <div class="vehicle-grid">
+                <div class="car-card">
+                    <div class="car-img"><img src="assets/innova.jpg" alt="Toyota Innova"></div>
+                    <div class="car-info">
+                        <h3>Toyota Innova <span class="tag">MPV</span></h3>
+                        <p class="price">₱2,400/day</p>
+                        <div class="specs">
+                            <span><i class="fas fa-users"></i> 7 seats</span><br>
+                            <span><i class="fas fa-cog"></i> Automatic</span> | <span>Diesel</span>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="car-img"><img src="assets/mirage.jpg" alt="Mitsubishi Mirage G4"></div>
+                    <div class="car-info">
+                        <h3>Mitsubishi Mirage<span class="tag">Sedan</span></h3>
+                        <p class="price">₱1,500/day</p>
+                        <div class="specs">
+                            <span><i class="fas fa-users"></i> 5 seats</span><br>
+                            <span><i class="fas fa-cog"></i> Automatic</span> | <span>Petrol</span>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="car-img"><img src="assets/xpander.jpg" alt="Mitsubishi Xpander"></div>
+                    <div class="car-info">
+                        <h3>Mitsubishi Xpander <span class="tag">MPV</span></h3>
+                        <p class="price">₱2,500/day</p>
+                        <div class="specs">
+                            <span><i class="fas fa-users"></i> 7 seats</span><br>
+                            <span><i class="fas fa-cog"></i> Automatic</span> | <span>Petrol</span>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="car-img"><img src="assets/vios.jpg" alt="Toyota Vios"></div>
+                    <div class="car-info">
+                        <h3>Toyota Vios <span class="tag">Sedan</span></h3>
+                        <p class="price">₱1,500/day</p>
+                        <div class="specs">
+                            <span><i class="fas fa-users"></i> 5 seats</span><br>
+                            <span><i class="fas fa-cog"></i> Automatic</span> | <span>Petrol</span>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="car-img"><img src="assets/fortuner.jpg" alt="Toyota Fortuner"></div>
+                    <div class="car-info">
+                        <h3>Toyota Fortuner <span class="tag">SUV</span></h3>
+                        <p class="price">₱3,500/day</p>
+                        <div class="specs">
+                            <span><i class="fas fa-users"></i> 7 seats</span><br>
+                            <span><i class="fas fa-cog"></i> Automatic</span> | <span>Diesel</span>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="car-img"><img src="assets/Urvan.jpg" alt="Nissan Urvan"></div>
+                    <div class="car-info">
+                        <h3>Nissan Urvan <span class="tag">Van</span></h3>
+                        <p class="price">₱3,500/day</p>
+                        <div class="specs">
+                            <span><i class="fas fa-users"></i> 15-17 seats</span><br>
+                            <span><i class="fas fa-cog"></i> Manual</span> | <span>Diesel</span>
+                        </div>
+                        <button class="book-btn">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+<script src="js/script.js"></script>
+<script>
+    // Price range slider functionality
+    const priceRange = document.getElementById('priceRange');
+    const priceValue = document.getElementById('priceValue');
+    
+    // Update price display when slider moves
+    priceRange.addEventListener('input', function() {
+        const value = parseInt(this.value);
+        priceValue.textContent = '₱' + value.toLocaleString();
+    });
+    
+    // Apply filters button
+    const filterBtn = document.querySelector('.filter-btn');
+    filterBtn.addEventListener('click', function() {
+        const maxPrice = parseInt(priceRange.value);
+        const carType = document.querySelector('.filter-group select').value;
+        
+        // Filter vehicles based on price and type
+        const vehicles = document.querySelectorAll('.car-card');
+        vehicles.forEach(vehicle => {
+            const priceText = vehicle.querySelector('.price').textContent;
+            const vehiclePrice = parseInt(priceText.replace(/[^0-9]/g, ''));
+            const typeTag = vehicle.querySelector('.tag')?.textContent.trim();
+            
+            // Check if vehicle matches filters
+            const priceMatch = vehiclePrice <= maxPrice;
+            const typeMatch = carType === 'All Types' || typeTag === carType;
+            
+            // Show or hide vehicle
+            if (priceMatch && typeMatch) {
+                vehicle.style.display = 'block';
+            } else {
+                vehicle.style.display = 'none';
+            }
+        });
+    });
+</script>
+</html>

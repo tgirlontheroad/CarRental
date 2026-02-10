@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Yenz Car Rentals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Prevent Chrome autofill overlay */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 30px white inset !important;
+            box-shadow: 0 0 0 30px white inset !important;
+            -webkit-text-fill-color: #333 !important;
+        }
+
+        input:-webkit-autofill {
+            -webkit-transition-delay: 99999s;
+            transition-delay: 99999s;
+        }
+    </style>
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <img src="assets/logo.png" alt="Yenz Car Rentals Logo" class="login-logo">
+                <h2>Yenz Car Rentals & Maintenance</h2>
+                <p>Login to your account</p>
+            </div>
+            <form autocomplete="off" onsubmit="handleLogin(this); return false;">
+                <div class="input-group">
+                    <label for="email">Username or Email</label>
+                    <input type="text" id="email" name="email" placeholder="Enter your email" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="off" required>
+                </div>
+                <div class="login-options">
+                    <label><input type="checkbox" name="rememberMe" autocomplete="off"> Remember me</label>
+                    <a href="#" class="forgot-pass">Forgot Password?</a>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <p class="signup-text">Don't have an account? <a href="signup.html">Signup</a></p>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
